@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>全球富豪家族戰略圖譜 — 台灣創業視角</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;600&family=IBM+Plex+Mono:wght@400;500&family=Outfit:wght@300;400;500;600&display=swap');
+
+  :root {
+    --bg: #ffffff;
+    --bg-card: #fafaf9;
+    --bg-surface: #f5f4f1;
+    --border: rgba(0,0,0,0.08);
+    --border-accent: rgba(0,0,0,0.16);
+    --text-primary: #1a1916;
+    --text-secondary: #5c5a55;
+    --text-muted: #9a9690;
+    --accent-gold: #9a6e1a;
+    --accent-gold-light: #7a540e;
+    --accent-blue: #2a5fb0;
+    --accent-teal: #1a8a68;
+    --accent-red: #b03030;
+    --accent-amber: #a05a18;
+    --font-display: 'Outfit', sans-serif;
+    --font-serif: 'Noto Serif TC', serif;
+    --font-mono: 'IBM Plex Mono', monospace;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text-primary);
+    font-family: var(--font-display);
+    font-weight: 300;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .masthead {
+    padding: 80px 60px 60px;
+    border-bottom: 1px solid var(--border);
+    position: relative;
+    overflow: hidden;
+  }
+  .masthead::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: radial-gradient(ellipse at 70% 0%, rgba(154,110,26,0.05) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .report-tag {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.18em;
+    color: var(--accent-gold);
+    text-transform: uppercase;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .report-tag::before {
+    content: '';
+    display: inline-block;
+    width: 20px;
+    height: 1px;
+    background: var(--accent-gold);
+  }
+  .masthead h1 {
+    font-family: var(--font-serif);
+    font-size: 42px;
+    font-weight: 600;
+    line-height: 1.25;
+    color: var(--text-primary);
+    max-width: 700px;
+    margin-bottom: 24px;
+  }
+  .masthead .subtitle {
+    font-size: 15px;
+    color: var(--text-secondary);
+    max-width: 580px;
+    line-height: 1.8;
+  }
+  .meta-row {
+    display: flex;
+    gap: 32px;
+    margin-top: 40px;
+    padding-top: 32px;
+    border-top: 1px solid var(--border);
+  }
+  .meta-item {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .meta-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+  .meta-value {
+    font-size: 13px;
+    color: var(--text-secondary);
+  }
+
+  .content { padding: 0 60px 80px; }
+
+  .section { padding: 64px 0 0; }
+  .section-header {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 36px;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-num {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--accent-gold);
+    letter-spacing: 0.1em;
+    flex-shrink: 0;
+  }
+  .section-title {
+    font-family: var(--font-serif);
+    font-size: 22px;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .intro-box {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent-gold);
+    padding: 24px 28px;
+    border-radius: 4px;
+    margin-bottom: 32px;
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.9;
+  }
+
+  .family-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-bottom: 40px;
+  }
+
+  .family-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 20px 22px;
+    position: relative;
+    transition: border-color 0.2s;
+    cursor: default;
+  }
+  .family-card:hover { border-color: var(--border-accent); }
+  .family-card.tier-1 { border-left: 3px solid var(--accent-gold); }
+  .family-card.tier-2 { border-left: 3px solid var(--accent-blue); }
+  .family-card.tier-3 { border-left: 3px solid var(--accent-teal); }
+  .family-card.tier-legend { border-left: 3px solid var(--accent-red); }
+
+  .card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 12px;
+  }
+  .family-name {
+    font-family: var(--font-serif);
+    font-size: 17px;
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+  .family-name-en {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-top: 2px;
+    font-family: var(--font-mono);
+    letter-spacing: 0.04em;
+  }
+  .wealth-badge {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    padding: 3px 8px;
+    border-radius: 3px;
+    flex-shrink: 0;
+  }
+  .badge-gold { background: rgba(154,110,26,0.10); color: var(--accent-gold); }
+  .badge-blue { background: rgba(42,95,176,0.10); color: var(--accent-blue); }
+  .badge-teal { background: rgba(26,138,104,0.10); color: var(--accent-teal); }
+  .badge-gray { background: rgba(0,0,0,0.05); color: var(--text-secondary); }
+
+  .card-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin: 10px 0;
+  }
+  .tag {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 20px;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+    letter-spacing: 0.03em;
+  }
+  .card-insight {
+    font-size: 12.5px;
+    color: var(--text-secondary);
+    line-height: 1.7;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px solid var(--border);
+  }
+  .highlight { color: var(--accent-gold); }
+
+  .investment-arm-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-bottom: 32px;
+  }
+  .investment-arm-table th {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    padding: 10px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--border);
+    font-weight: 400;
+  }
+  .investment-arm-table td {
+    padding: 12px 14px;
+    border-bottom: 1px solid var(--border);
+    color: var(--text-secondary);
+    vertical-align: top;
+  }
+  .investment-arm-table tr:hover td { background: rgba(0,0,0,0.02); }
+  .arm-name {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--accent-gold);
+    font-weight: 500;
+  }
+  .arm-family { color: var(--text-primary); font-size: 13px; }
+  .arm-aum { color: var(--text-secondary); font-family: var(--font-mono); font-size: 12px; }
+  .arm-focus {
+    font-size: 12px;
+    color: var(--text-secondary);
+    line-height: 1.6;
+  }
+  .focus-chip {
+    display: inline-block;
+    background: rgba(0,0,0,0.04);
+    border: 1px solid var(--border);
+    padding: 1px 6px;
+    border-radius: 2px;
+    font-size: 10.5px;
+    margin: 1px 2px 1px 0;
+    color: var(--text-muted);
+    font-family: var(--font-mono);
+  }
+
+  .scale-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin-bottom: 36px;
+  }
+  .scale-card {
+    background: var(--bg-surface);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 20px;
+  }
+  .scale-label {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+  }
+  .scale-value {
+    font-family: var(--font-serif);
+    font-size: 26px;
+    color: var(--text-primary);
+    margin-bottom: 4px;
+  }
+  .scale-desc {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  .strategy-blocks {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 16px;
+    margin-bottom: 32px;
+  }
+  .strategy-block {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 22px;
+  }
+  .strategy-icon {
+    font-size: 22px;
+    margin-bottom: 12px;
+    display: block;
+  }
+  .strategy-title {
+    font-family: var(--font-serif);
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 10px;
+  }
+  .strategy-desc {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.75;
+  }
+
+  .opportunity-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .opp-item {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 20px 24px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 16px;
+    align-items: start;
+  }
+  .opp-tag {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+    border-radius: 3px;
+    flex-shrink: 0;
+    border: 1px solid;
+    white-space: nowrap;
+  }
+  .opp-tag.ai { color: var(--accent-teal); border-color: rgba(26,138,104,0.25); background: rgba(26,138,104,0.07); }
+  .opp-tag.infra { color: var(--accent-blue); border-color: rgba(42,95,176,0.25); background: rgba(42,95,176,0.07); }
+  .opp-tag.supply { color: var(--accent-amber); border-color: rgba(160,90,24,0.25); background: rgba(160,90,24,0.07); }
+  .opp-tag.data { color: var(--accent-gold); border-color: rgba(154,110,26,0.25); background: rgba(154,110,26,0.07); }
+
+  .opp-content {}
+  .opp-title {
+    font-size: 15px;
+    font-weight: 500;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+  }
+  .opp-desc {
+    font-size: 13px;
+    color: var(--text-secondary);
+    line-height: 1.75;
+  }
+  .opp-families {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--text-muted);
+    margin-top: 8px;
+  }
+
+  .warning-box {
+    background: rgba(176,48,48,0.05);
+    border: 1px solid rgba(176,48,48,0.18);
+    border-radius: 6px;
+    padding: 20px 24px;
+    margin-top: 32px;
+    font-size: 13.5px;
+    color: var(--text-secondary);
+    line-height: 1.8;
+  }
+  .warning-title {
+    color: var(--accent-red);
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+
+  .conclusion-box {
+    background: rgba(154,110,26,0.05);
+    border: 1px solid rgba(154,110,26,0.18);
+    border-radius: 6px;
+    padding: 28px;
+    margin-top: 48px;
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.9;
+  }
+  .conclusion-title {
+    font-family: var(--font-serif);
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--accent-gold);
+    margin-bottom: 16px;
+  }
+  .conclusion-box p { margin-bottom: 12px; }
+  .conclusion-box p:last-child { margin-bottom: 0; }
+
+  .divider {
+    border: none;
+    border-top: 1px solid var(--border);
+    margin: 48px 0 0;
+  }
+
+  footer {
+    padding: 24px 60px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer-note {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    color: var(--text-muted);
+    letter-spacing: 0.06em;
+  }
+
+  @media (max-width: 800px) {
+    .masthead, .content { padding-left: 24px; padding-right: 24px; }
+    .family-grid, .strategy-blocks, .scale-grid { grid-template-columns: 1fr; }
+    .masthead h1 { font-size: 28px; }
+    .opp-item { grid-template-columns: 1fr; }
+    .meta-row { flex-wrap: wrap; gap: 16px; }
+  }
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <div class="report-tag">策略情報報告 · Vol. 01</div>
+  <h1>全球富豪家族圖譜<br>與台灣 AI 算力創業的機會座標</h1>
+  <p class="subtitle">盤點 Bloomberg 前 10 大可查證家族的發跡路徑、旗下資產、投資機構布局，從中萃取對 GPU 基礎設施、AI 算力、資料中心創業者的策略意義。</p>
+  <div class="meta-row">
+    <div class="meta-item"><div class="meta-label">資料基準</div><div class="meta-value">Bloomberg Richest Families 2025</div></div>
+    <div class="meta-item"><div class="meta-label">更新日期</div><div class="meta-value">2026 年 5 月</div></div>
+    <div class="meta-item"><div class="meta-label">合計財富（前25）</div><div class="meta-value">約 2.9 兆美元</div></div>
+    <div class="meta-item"><div class="meta-label">觀察角度</div><div class="meta-value">台灣算力基礎設施創業</div></div>
+  </div>
+</div>
+
+<div class="content">
+
+  <!-- SECTION 1 -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">01 /</div>
+      <div class="section-title">主要家族：發跡路徑與核心資產</div>
+    </div>
+
+    <div class="intro-box">
+      Bloomberg 的家族財富排名，篩選條件是「多代延續的王朝式財富」，不計個人富豪（如馬斯克）。前 10 名合計逾 <span class="highlight">1 兆美元</span>，財富來源高度集中在零售、能源、奢侈品、農糧、媒體資訊五大柱。影響台灣的，主要透過以下路徑：供應鏈議價、GPU/半導體投資、AI 基礎設施建設、主權資金布局亞洲。
+    </div>
+
+    <div class="family-grid">
+
+      <div class="family-card tier-1">
+        <div class="card-header">
+          <div><div class="family-name">沃爾頓家族</div><div class="family-name-en">Walton Family · USA</div></div>
+          <div class="wealth-badge badge-gold">$5,134億</div>
+        </div>
+        <div class="card-tags">
+          <span class="tag">零售</span><span class="tag">Walmart</span><span class="tag">消費者行為</span><span class="tag">Supply Chain</span>
+        </div>
+        <div class="card-insight">
+          1945 年 Sam Walton 以 5,000 美元盤下一家雜貨店起家，靠「每日低價 + 物流密集化」建立帝國。目前家族持有 Walmart 約 44% 股份（年營收 <span class="highlight">6,810 億美元</span>，逾 10,750 家門市，每週服務 2.7 億顧客）。家族本身不直接經營 Walmart，而是透過 <strong>Walton Enterprises</strong> 持股，並以 hub-spoke 模型分設多個家族辦公室。Walmart 是全球最大供應商採購方之一，台灣電子製造業的間接影響鏈。
+        </div>
+      </div>
+
+      <div class="family-card tier-1">
+        <div class="card-header">
+          <div><div class="family-name">納哈揚家族</div><div class="family-name-en">Al Nahyan · Abu Dhabi</div></div>
+          <div class="wealth-badge badge-gold">$3,359億</div>
+        </div>
+        <div class="card-tags">
+          <span class="tag">石油主權</span><span class="tag">ADIA</span><span class="tag">Mubadala</span><span class="tag">MGX</span><span class="tag">AI Infrastructure</span>
+        </div>
+        <div class="card-insight">
+          阿布達比統治家族，石油收入轉化為全球最強主權投資體系（ADIA + Mubadala + ADQ + MGX）。2024 年啟動的 <span class="highlight">MGX</span> 是全球最激進的 AI 基礎設施投資機構，目標管理 1,000 億美元，已投入 Stargate、Anthropic、Databricks、xAI、Binance；2025 年以 <span class="highlight">400 億美元收購 Aligned Data Centers</span>，是有史以來最大資料中心單筆交易。Mubadala 明確計畫將亞洲持倉比重從 13% 拉升至 25%，是台灣 AIDC 融資的潛在買家。
+        </div>
+      </div>
+
+      <div class="family-card tier-1">
+        <div class="card-header">
+          <div><div class="family-name">沙烏德家族</div><div class="family-name-en">Al Saud · Saudi Arabia</div></div>
+          <div class="wealth-badge badge-gold">$2,820億</div>
+        </div>
+        <div class="card-tags">
+          <span class="tag">Aramco</span><span class="tag">PIF 主權基金</span><span class="tag">NEOM</span><span class="tag">去油化</span>
+        </div>
+        <div class="card-insight">
+          沙烏地王室，Aramco 年營收逾 4,000 億美元，全球最大石油公司。PIF（Public Investment Fund）是其主要對外投資工具，管理規模超 7,000 億美元。Vision 2030 主導下大量押注 AI、科技、娛樂轉型，投資 Lucid Motors、遊戲、半導體。對台灣的直接關聯：TSMC 是 Aramco 石化下游製造設備的潛在夥伴，PIF 有 GPU 算力建設需求。
+        </div>
+      </div>
+
+      <div class="family-card tier-1">
+        <div class="card-header">
+          <div><div class="family-name">薩尼家族</div><div class="family-name-en">Al Thani · Qatar</div></div>
+          <div class="wealth-badge badge-gold">$1,995億</div>
+        </div>
+        <div class="card-tags">
+          <span class="tag">天然氣</span><span class="tag">QIA 主權基金</span><span class="tag">Ooredoo</span><span class="tag">媒體 Al Jazeera</span>
+        </div>
+        <div class="card-insight">
+          卡達王室，全球最大 LNG 出口國。QIA（Qatar Investment Authority）管理資產逾 5,000 億美元，重要持股包含 Volkswagen、Glencore、多家歐洲銀行。近年大量進入 AI 基礎設施與雲端市場。台灣觀點：卡達 AI 工廠建設計畫，是算力建設輸出的潛在市場。
+        </div>
+      </div>
+
+      <div class="family-card tier-2">
+        <div class="card-header">
+          <div><div class="family-name">愛馬仕家族</div><div class="family-name-en">Hermès (Dumas/Puech)</div></div>
+          <div class="wealth-badge badge-blue">$1,845億</div>
+        </div>
+        <div class="card-tags">
+          <span class="tag">奢侈品</span><span class="tag">稀缺定價</span><span class="tag">低調持股</span><span class="tag">Krefeld Holding</span>
+        </div>
+        <div class="card-insight">
+          1837 年 Thierry Hermès 從馬具工匠起家，六代後演變成全球溢價最高的奢侈品帝國。100+ 位家族成員通過 <strong>Krefeld</strong> 和 <strong>Breithorn Holding</strong> 持股，維持家族絕對控制。商業策略上的關鍵：永遠不上架 Amazon、從不打折、人為製造等待期。對台灣無直接關聯，但其「稀缺感定價 + 代際傳承」邏輯是家族辦公室的教科書案例。
+        </div>
+      </div>
+
+      <div class="family-card tier-2">
+        <div class="card-header">
+          <div><div class="family-name">科氏家族</div><div class="family-name-en">Koch Family · USA</div></div>
+          <div class="wealth-badge badge-blue">$1,505億</div>
+        </div>
+        <div class="card-tags">
+          <span class="tag">工業集團</span><span class="tag">能源</span><span class="tag">半導體投資</span><span class="tag">KDT VC</span>
+        </div>
+        <div class="card-insight">
+          Fred Koch 1940 年創立，兄弟 Charles & David 擴張為年營收 <span class="highlight">1,250 億美元</span>（120,000 員工）的工業巨獸，旗下含 Georgia-Pacific、INVISTA、Molex（連接器）。投資臂 <strong>KDT（Koch Disruptive Technologies）</strong> 2017 年來部署 40 億美元在 70+ 家新創，2024 年投資 AI 晶片廠 <span class="highlight">Rivos</span> 與 <span class="highlight">Celestial.AI</span>（光子晶片，加速 ML 應用）。2025 年宣布退出全球石油交易，轉向關鍵金屬與天然氣基建。Koch 旗下 Molex 是全球連接器前三大，直接在台灣有供應鏈。
+        </div>
+      </div>
+
+      <div class="family-card tier-2">
+        <div class="card-header">
+          <div><div class="family-name">瑪氏家族</div><div class="family-name-en">Mars Family · USA</div></div>
+          <div class="wealth-badge badge-blue">$1,434億</div>
+        </div>
+        <div class="card-tags">
+          <span class="tag">糖果帝國</span><span class="tag">寵物食品</span><span class="tag">Kellanova 併購</span><span class="tag">極度低調</span>
+        </div>
+        <div class="card-insight">
+          1902 年 Frank Mars 創立，M&M's、Snickers、Milky Way 等全球品牌。但今日最大收入來源已非糖果，而是寵物食品（Royal Canin、Pedigree），占營收逾半。2025 年以 360 億美元收購 <span class="highlight">Kellanova</span>（Cheez-Its、Pringles）。Mars 是全球最大私人食品公司之一，從不上市，極度低調，沒有投資臂。對台灣影響有限，但觀察角度在於：私有化家族企業的治理方式。
+        </div>
+      </div>
+
+      <div class="family-card tier-2">
+        <div class="card-header">
+          <div><div class="family-name">安巴尼家族</div><div class="family-name-en">Ambani · India</div></div>
+          <div class="wealth-badge badge-blue">$1,056億</div>
+        </div>
+        <div class="card-tags">
+          <span class="tag">Reliance</span><span class="tag">Jio 電信</span><span class="tag">AI Factory</span><span class="tag">亞洲最重要</span>
+        </div>
+        <div class="card-insight">
+          Dhirubhai Ambani 白手起家，長子 Mukesh 掌控 Reliance Industries（煉油 + 零售 + Jio 電信，年營收逾 1,000 億美元）。近年大規模布局 AI：Jio 投入建設印度最大 AI 資料中心，宣布 100 億美元算力投資計畫。<span class="highlight">對台灣 AIDC/GPU 業者</span>：Reliance 的 AI 工廠建設計畫，是重要的硬體採購來源端。印度市場是東南亞之外最值得關注的算力輸出目的地。
+        </div>
+      </div>
+
+      <div class="family-card tier-3">
+        <div class="card-header">
+          <div><div class="family-name">韋特海默家族</div><div class="family-name-en">Wertheimer · France</div></div>
+          <div class="wealth-badge badge-teal">$856億</div>
+        </div>
+        <div class="card-tags">
+          <span class="tag">Chanel</span><span class="tag">私有奢侈品</span><span class="tag">葡萄園</span><span class="tag">賽馬</span>
+        </div>
+        <div class="card-insight">
+          Chanel 控制家族（Pierre 和 Alain Wertheimer），管理全球最大私有時裝集團之一，年營收約 200 億美元但從不揭露。另持有波爾多葡萄園（Rauzan-Ségla）和賽馬場。無公開投資機構，對台灣基本無直接影響鏈。
+        </div>
+      </div>
+
+      <div class="family-card tier-3">
+        <div class="card-header">
+          <div><div class="family-name">湯姆森家族</div><div class="family-name-en">Thomson · Canada</div></div>
+          <div class="wealth-badge badge-teal">$821億</div>
+        </div>
+        <div class="card-tags">
+          <span class="tag">Thomson Reuters</span><span class="tag">Woodbridge</span><span class="tag">法律資訊</span><span class="tag">AI 整合</span>
+        </div>
+        <div class="card-insight">
+          Roy Thomson 1934 年買下一份小報起家，建立媒體帝國。家族通過 <strong>Woodbridge</strong> 持有 Thomson Reuters 約 72% 股份（市值 790 億美元，年營收 74.76 億美元，2025 年）。Thomson Reuters 正大規模 AI 轉型：收購法律 AI Casetext（6.5 億）、稅務 AI SafeSend（6 億），規劃 2027 前用 100 億美元進行 AI 收購。Westlaw（法律資料庫）+ ONVIO 是其核心護城河。對台灣影響：Thomson Reuters AI 整合浪潮代表「資訊平台 + AI Agent」的商業模式，與 EasyAPI 等中轉站概念有類比價值。
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- SECTION 2 -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">02 /</div>
+      <div class="section-title">家族投資機構全覽：正式投資臂與規模</div>
+    </div>
+
+    <div class="intro-box">
+      這些家族的財富不是靜止的——大多數都建立了正式的投資機構，部分是 VC、部分是 PE，部分是主權基金。以下是可查證的投資臂與其核心關注領域。
+    </div>
+
+    <table class="investment-arm-table">
+      <thead>
+        <tr>
+          <th>投資機構</th>
+          <th>母家族</th>
+          <th>規模/AUM</th>
+          <th>核心投資領域</th>
+          <th>AI/科技相關性</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><div class="arm-name">MGX</div></td>
+          <td><div class="arm-family">Al Nahyan (Abu Dhabi)</div></td>
+          <td><div class="arm-aum">目標 $1,000億</div></td>
+          <td><div class="arm-focus"><span class="focus-chip">半導體</span><span class="focus-chip">AI 基礎設施</span><span class="focus-chip">資料中心</span><span class="focus-chip">AI 應用</span></div></td>
+          <td>Stargate、Anthropic、Databricks、xAI、Aligned Data Centers；全球最激進的 AI infra 投資者</td>
+        </tr>
+        <tr>
+          <td><div class="arm-name">Mubadala Investment</div></td>
+          <td><div class="arm-family">Al Nahyan (Abu Dhabi)</div></td>
+          <td><div class="arm-aum">$3,300億</div></td>
+          <td><div class="arm-focus"><span class="focus-chip">PE</span><span class="focus-chip">基礎設施</span><span class="focus-chip">科技</span><span class="focus-chip">生命科學</span></div></td>
+          <td>GlobalFoundries 創辦者、AMD 早期投資者；亞洲持倉目標從 13% 升至 25%</td>
+        </tr>
+        <tr>
+          <td><div class="arm-name">ADIA</div></td>
+          <td><div class="arm-family">Al Nahyan (Abu Dhabi)</div></td>
+          <td><div class="arm-aum">$7,900億+</div></td>
+          <td><div class="arm-focus"><span class="focus-chip">全球多元資產</span><span class="focus-chip">PE</span><span class="focus-chip">基礎設施</span></div></td>
+          <td>長線資產配置，含科技股與私募基金；全球前三大主權基金</td>
+        </tr>
+        <tr>
+          <td><div class="arm-name">PIF</div></td>
+          <td><div class="arm-family">Al Saud (Saudi)</div></td>
+          <td><div class="arm-aum">$7,000億+</div></td>
+          <td><div class="arm-focus"><span class="focus-chip">AI</span><span class="focus-chip">遊戲</span><span class="focus-chip">電動車</span><span class="focus-chip">半導體</span></div></td>
+          <td>Vision 2030 轉型資金；投資 Lucid Motors、NEOM；Humain（AI 公司）2025 年成立</td>
+        </tr>
+        <tr>
+          <td><div class="arm-name">QIA</div></td>
+          <td><div class="arm-family">Al Thani (Qatar)</div></td>
+          <td><div class="arm-aum">$5,000億+</div></td>
+          <td><div class="arm-focus"><span class="focus-chip">金融</span><span class="focus-chip">房地產</span><span class="focus-chip">基礎設施</span><span class="focus-chip">AI</span></div></td>
+          <td>近年進入 AI 基礎設施；持有 Volkswagen、Glencore 等大型工業股</td>
+        </tr>
+        <tr>
+          <td><div class="arm-name">KDT (Koch Disruptive Tech)</div></td>
+          <td><div class="arm-family">Koch Family</div></td>
+          <td><div class="arm-aum">40億（部署）</div></td>
+          <td><div class="arm-focus"><span class="focus-chip">半導體</span><span class="focus-chip">資安</span><span class="focus-chip">工業 AI</span><span class="focus-chip">醫療</span><span class="focus-chip">Fintech</span></div></td>
+          <td>投資 Rivos（AI server chip）、Celestial.AI（光子加速器）；70+ 家新創</td>
+        </tr>
+        <tr>
+          <td><div class="arm-name">Walton Enterprises</div></td>
+          <td><div class="arm-family">Walton Family</div></td>
+          <td><div class="arm-aum">$5,000億+ (主要 Walmart 股份)</div></td>
+          <td><div class="arm-focus"><span class="focus-chip">Walmart 持股中心</span><span class="focus-chip">PE 基金接入</span></div></td>
+          <td>本身不是 VC，但 Hub 讓家族成員各自設辦公室（Builders Vision、Zoma Capital 等）</td>
+        </tr>
+        <tr>
+          <td><div class="arm-name">RZC Investments</div></td>
+          <td><div class="arm-family">Walton (Tom & Steuart)</div></td>
+          <td><div class="arm-aum">未揭露（中型 PE）</div></td>
+          <td><div class="arm-focus"><span class="focus-chip">戶外運動</span><span class="focus-chip">消費品</span><span class="focus-chip">B2B 服務</span></div></td>
+          <td>投資 Rapha（單車）、Wahoo；2026 年初宣布暫停新投資，內部重組中</td>
+        </tr>
+        <tr>
+          <td><div class="arm-name">Woodbridge (+ Woodbridge Ventures)</div></td>
+          <td><div class="arm-family">Thomson Family</div></td>
+          <td><div class="arm-aum">$600億（13F 揭露）</div></td>
+          <td><div class="arm-focus"><span class="focus-chip">Thomson Reuters 持股</span><span class="focus-chip">PE</span><span class="focus-chip">房地產</span><span class="focus-chip">藝術</span></div></td>
+          <td>持有 Amazon、Alphabet 等科技股；Thomson Reuters AI 收購方向（法律+稅務 AI）</td>
+        </tr>
+        <tr>
+          <td><div class="arm-name">Waycrosse Inc.</div></td>
+          <td><div class="arm-family">Cargill-MacMillan</div></td>
+          <td><div class="arm-aum">$650億 AUM</div></td>
+          <td><div class="arm-focus"><span class="focus-chip">農業</span><span class="focus-chip">食品科技</span><span class="focus-chip">永續</span></div></td>
+          <td>Cargill 年營收 1,540 億美元；極度低調，無科技 VC 臂</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- SECTION 3 -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">03 /</div>
+      <div class="section-title">他們影響的經濟規模估算</div>
+    </div>
+
+    <div class="scale-grid">
+      <div class="scale-card">
+        <div class="scale-label">前 25 大家族合計財富</div>
+        <div class="scale-value">$2.9 兆</div>
+        <div class="scale-desc">美元。相當於日本 GDP 的約 60%，或台灣 GDP 的 10 倍。一年增加 3,587 億美元。</div>
+      </div>
+      <div class="scale-card">
+        <div class="scale-label">直接控制企業年營收（估算前 10）</div>
+        <div class="scale-value">> $3 兆</div>
+        <div class="scale-desc">Walmart ($681B) + Koch ($125B) + Cargill ($154B) + Thomson Reuters ($7.5B) + Reliance ($100B+) + 中東王室能源資產 ≥ 3 兆美元年度流量。</div>
+      </div>
+      <div class="scale-card">
+        <div class="scale-label">主權基金合計 AUM（中東三大）</div>
+        <div class="scale-value">$2 兆+</div>
+        <div class="scale-desc">ADIA ($790B) + PIF ($700B+) + QIA ($500B+) = 近 2 兆美元，是全球最大的機構投資人群體之一。</div>
+      </div>
+      <div class="scale-card">
+        <div class="scale-label">Walmart 直接員工數</div>
+        <div class="scale-value">210 萬</div>
+        <div class="scale-desc">全球最大私人企業雇主（僅次於美國軍方），供應鏈涉及數萬家製造商。</div>
+      </div>
+      <div class="scale-card">
+        <div class="scale-label">Koch Industries 員工數</div>
+        <div class="scale-value">12 萬</div>
+        <div class="scale-desc">60+ 國，旗下 Molex（連接器）在台灣有直接採購與合作夥伴關係。</div>
+      </div>
+      <div class="scale-card">
+        <div class="scale-label">MGX 已知算力相關投資</div>
+        <div class="scale-value">$700億+</div>
+        <div class="scale-desc">Aligned DC 收購 $400 億 + Stargate $300 億承諾 + 直接投資 Anthropic、xAI 等，是目前最大 AI infra 單一布局者。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 4 -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">04 /</div>
+      <div class="section-title">這些家族關注的核心議題（2025–2030 視角）</div>
+    </div>
+
+    <div class="strategy-blocks">
+      <div class="strategy-block">
+        <span class="strategy-icon">⚡</span>
+        <div class="strategy-title">能源轉型 + AI 算力需求的同步爆發</div>
+        <div class="strategy-desc">AI 資料中心電力需求正以指數級攀升。中東主權基金（Al Nahyan、Al Saud）同時掌握石油現金流和 AI 投資意圖，正在大量建設「能源自足型 AI 工廠」。Koch 退出石油交易，轉進關鍵金屬和天然氣基建，邏輯相同：後油時代的能源基礎設施。</div>
+      </div>
+      <div class="strategy-block">
+        <span class="strategy-icon">🧠</span>
+        <div class="strategy-title">AI 應用滲透各傳統產業垂直</div>
+        <div class="strategy-desc">Thomson Reuters 用 AI 改造法律/稅務資料庫（Westlaw + CoCounsel）；Reliance 用 AI 改造電信和零售；Walmart 用 AI 改造物流和供應商篩選。不是哪一個產業會被 AI 取代，而是每個傳統產業都在用 AI 重新築牆。</div>
+      </div>
+      <div class="strategy-block">
+        <span class="strategy-icon">🌏</span>
+        <div class="strategy-title">亞洲算力基礎設施缺口</div>
+        <div class="strategy-desc">Mubadala 明確說要把亞洲持倉從 13% 拉到 25%。PIF 在東南亞啟動 AI Factory 項目。台灣、馬來西亞、印尼的資料中心需求正在被中東主權資金重點鎖定——這是台灣業者的資金機會，也是競爭機會。</div>
+      </div>
+      <div class="strategy-block">
+        <span class="strategy-icon">🔗</span>
+        <div class="strategy-title">半導體主權與供應鏈重組</div>
+        <div class="strategy-desc">MGX 三大投資柱之一是半導體（設計、製造、自動化）。Koch 投資 AI 晶片新創 Rivos 和 Celestial.AI（光子晶片）。Mubadala 本身就創辦了 GlobalFoundries。主權家族都在押注晶片主權——台灣的 TSMC 護城河是他們最想複製、又最難取代的東西。</div>
+      </div>
+      <div class="strategy-block">
+        <span class="strategy-icon">📊</span>
+        <div class="strategy-title">資訊與數據的稀缺化護城河</div>
+        <div class="strategy-desc">Thomson Reuters 花 100 億美元收購 AI 公司，本質是在保護 Westlaw 和 ONVIO 的數據壟斷。Cargill 掌握全球農糧定價數據。資訊的稀缺性，在 AI 時代反而更值錢——大模型需要高品質垂直數據，擁有數據的家族有更強的議價能力。</div>
+      </div>
+      <div class="strategy-block">
+        <span class="strategy-icon">🏛️</span>
+        <div class="strategy-title">代際傳承與家族治理的制度化</div>
+        <div class="strategy-desc">Walton 的 hub-spoke 家族辦公室模型、Thomson 的 Woodbridge 長線投資哲學、Mars 的百年私有化策略——這些都是制度設計問題，不是靠運氣。家族財富的三代效應（富不過三代）本質上是治理失敗。越來越多的教育資源集中在「超富家族如何架構治理」。</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SECTION 5 -->
+  <div class="section">
+    <div class="section-header">
+      <div class="section-num">05 /</div>
+      <div class="section-title">台灣算力創業的機會座標</div>
+    </div>
+
+    <div class="intro-box">
+      台灣在 GPU 硬體、TSMC、系統整合、ODM 有獨特優勢，但直接跟這些家族接軌需要找到「他們需要、我們能提供」的交集點。以下是最有根據的機會方向。
+    </div>
+
+    <div class="opportunity-list">
+
+      <div class="opp-item">
+        <div class="opp-tag ai">AI Infra</div>
+        <div class="opp-content">
+          <div class="opp-title">成為中東主權基金 AI Factory 的 Taiwan-origin 供應夥伴</div>
+          <div class="opp-desc">MGX、PIF、QIA 都在大規模建 AI 工廠，但他們缺少的是系統整合與 GPU cluster 部署能力。台灣業者（鴻鵠/A20 模式）有 NVIDIA NCP 認證、硬體整合能力、東南亞落地經驗，可以包裝成「NVIDIA-aligned、主權中立」的 AI Factory 部署夥伴，切入中東採購鏈。</div>
+          <div class="opp-families">↗ 關聯家族：Al Nahyan (MGX/Mubadala) · Al Saud (PIF) · Al Thani (QIA)</div>
+        </div>
+      </div>
+
+      <div class="opp-item">
+        <div class="opp-tag infra">Data Center</div>
+        <div class="opp-content">
+          <div class="opp-title">以 Taiwan Origin + 台灣電力優勢定位東南亞 AIDC 機會</div>
+          <div class="opp-desc">Mubadala 計畫把亞洲持倉從 13% 拉到 25%，需要在亞洲找具備資質的 AIDC 合作夥伴。馬來西亞（NCP 框架）、泰國、印尼都有主權基金投資缺口。台灣業者能提供的：GPU 採購能力 + 技術部署 + 在地 NDA 架構，正是他們缺少的「最後一哩」。</div>
+          <div class="opp-families">↗ 關聯家族：Al Nahyan (Mubadala) · Al Thani (QIA) · Ambani (Reliance JioAI)</div>
+        </div>
+      </div>
+
+      <div class="opp-item">
+        <div class="opp-tag supply">Supply Chain</div>
+        <div class="opp-content">
+          <div class="opp-title">Koch Molex 供應鏈深化：AI 伺服器連接器層的台灣角色</div>
+          <div class="opp-desc">Koch 旗下 Molex 是全球前三大連接器廠，在台灣有直接採購。AI 伺服器對高速連接器（400G/800G）需求暴增，台灣連接器供應商（和正、嘉澤等）可透過 Molex 生態系切入更多 Koch 關係網絡。對算力業者：理解 Molex 的 AI 伺服器規格路線，可以更好地選擇 800G 布線的硬體策略。</div>
+          <div class="opp-families">↗ 關聯家族：Koch (Molex · KDT) · Koch Disruptive Technologies portfolio</div>
+        </div>
+      </div>
+
+      <div class="opp-item">
+        <div class="opp-tag data">Data &amp; AI Platform</div>
+        <div class="opp-content">
+          <div class="opp-title">垂直 AI 資訊平台：Thomson Reuters 模式在亞洲的類比機會</div>
+          <div class="opp-desc">Thomson Reuters 的護城河是「專業垂直數據 + AI Agent」（Westlaw + CoCounsel）。在亞洲，法律、稅務、金融合規數據仍高度碎片化，沒有亞洲版 Westlaw。台灣有語言優勢（中文法律資料）、有技術底子，可以思考：在哪個垂直領域，台灣有獨特數據資產可以打造護城河？EasyAPI 中轉站概念，本質上是在做 AI inference 層的聚合，可以往「垂直產業數據 + API Agent」方向延伸。</div>
+          <div class="opp-families">↗ 關聯參考：Thomson Reuters (Woodbridge) · Koch KDT portfolio AI 應用層</div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="warning-box">
+      <div class="warning-title">⚠ 現實限制：台灣創業者的可及性評估</div>
+      這些家族的直接投資，門檻極高：MGX 單筆通常億美元起跳，PIF 更是以十億計。台灣中小型算力業者短期內不太可能拿到他們的直接投資。更實際的接軌路徑是：
+      <br><br>
+      1. <strong>透過 NVIDIA NCP 體系作為信任錨</strong>——中東資金高度信任 NVIDIA，成為 NCP 是最有效的第三方背書。<br>
+      2. <strong>透過東南亞市場作為橋頭堡</strong>——馬來西亞的 AIMS、YTL 等本地 AIDC 已在接受中東主權資金，台灣業者可以透過這些節點迂迴接觸。<br>
+      3. <strong>關注家族投資機構的 LP 結構</strong>——部分家族辦公室會投資較小的亞洲 VC，這些 VC 是台灣新創更可及的資金來源。
+    </div>
+  </div>
+
+  <div class="conclusion-box">
+    <div class="conclusion-title">策略結論：台灣算力業者如何定位自己在這張全球圖譜中</div>
+    <p>這些家族的共同邏輯是：<strong>用不透明的控制結構，在透明的全球市場裡賺取超額回報。</strong>他們不是靠神祕感控制世界，而是靠在供應鏈、資訊、稀缺資源這三個維度建立不可替代性。</p>
+    <p>台灣的 GPU 基礎設施業者，處在「半導體主權」+「AI Factory 建設」+「亞洲算力缺口」三個趨勢的交叉點上。中東主權基金（特別是 MGX、Mubadala）是目前資金最充沛、最積極的 AI infra 買家，台灣業者最值得花力氣構築的關係網絡，就在這個圈子裡。</p>
+    <p>短期策略方向：鞏固 NVIDIA NCP 認證 → 以馬來西亞 NCP 市場為跳板 → 建立可向中東主權基金展示的「AI Factory 部署能力案例」→ 逐步進入主權資金的合格供應商名單。</p>
+  </div>
+
+</div>
+
+<footer>
+  <div class="footer-note">資料來源：Bloomberg Richest Families 2025 · CNBC Inside Wealth · MGX/Mubadala 官方公告 · KDT Portfolio · Woodbridge 13F Filing · PitchBook · Tracxn</div>
+  <div class="footer-note">A20.AI / 鴻鵠國際 內部研究 · 2026.05</div>
+</footer>
+
+</body>
+</html>
